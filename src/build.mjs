@@ -48,7 +48,7 @@ const html = `<!doctype html>
 <title>${esc(c.name)}</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <header class="hero"><img src="seraphel.png" alt="" onerror="this.remove()"><div>
-<h1>${esc(c.name)}</h1><p class="meta">${esc(c.race)} ${esc(c.class)} ${c.level} · ${esc(c.subclass)}</p></div></header>
+<h1>${esc(c.name)}</h1><p class="meta">${esc(c.race)} ${esc(c.class)} ${c.level} · ${esc(c.subclass)} · ${esc(c.background)}</p></div></header>
 
 <section class="stats">
 <div><small>AC</small><b>${c.ac}</b></div>
@@ -58,7 +58,7 @@ const html = `<!doctype html>
 <div><small>Prof.</small><b>${sgn(prof)}</b></div>
 <div><small>Passive Perc.</small><b>${passive}</b></div>
 </section>
-<p class="meta">Size ${esc(c.size)} · Språk: ${esc(c.languages.join(', '))}</p>
+<p class="meta">Size ${esc(c.size)} · Språk: ${esc(c.languages.join(', '))} · Verktøy: ${esc(c.tools.join(', '))}</p>
 
 <h2>Ability scores</h2><section class="abs">${abil}</section>
 <h2>Skills</h2><ul class="skills">${skills}</ul>

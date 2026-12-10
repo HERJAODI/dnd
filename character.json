@@ -62,6 +62,10 @@
   ],
   "features": [
     {
+      "name": "Skilled (origin feat, Noble)",
+      "text": "Proficiency i tre valgfrie skills eller verktøy, valgt da du lagde karakteren."
+    },
+    {
       "name": "Lay on Hands",
       "text": "Pool på 20 HP (5 × level), fylles på ved long rest. Bonushandling: berør og bruk fra poolen for å heale. 5 HP fra poolen fjerner Poisoned."
     },
@@ -127,5 +131,9 @@
       "Heroism",
       "Light"
     ]
-  }
+  },
+  "background": "Noble",
+  "tools": [
+    "Gaming Set (TODO: hvilket?)"
+  ]
 }
