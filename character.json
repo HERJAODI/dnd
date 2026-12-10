@@ -75,6 +75,11 @@
       "minLevel": 3
     },
     {
+      "name": "Fighting Style: Blessed Warrior",
+      "minLevel": 2,
+      "text": "To cleric-cantrips (Cha): du har Guidance og Sacred Flame. Når du går opp et paladin-level kan du bytte en av dem med en annen cleric-cantrip."
+    },
+    {
       "name": "Weapon Mastery: Longsword (Sap)",
       "text": "Treff gir målet disadvantage på neste angrepsrull før starten på din neste tur."
     },
@@ -180,7 +185,7 @@
       "text": "Bonushandling, 1 min, 1 gang per long rest: fordel på Cha-checks, gjør en bom til treff 1 gang, og snu en feilet save til suksess 1 gang. (Sjekk nøyaktig tekst i boka.)"
     }
   ],
-  "notes": "TODO: velg prepared spells, fighting style og backstory.",
+  "notes": "Kampanjen starter med at gruppa lander i en låve via et stjerneskudd.",
   "spellcasting": {
     "ability": "cha",
     "alwaysPrepared": {
@@ -195,34 +200,13 @@
       "Compulsion": 13,
       "Freedom of Movement": 13,
       "Commune": 17,
-      "Flame Strike": 17
+      "Flame Strike": 17,
+      "Guidance": 1,
+      "Sacred Flame": 1
     }
   },
   "background": "Noble",
-  "tools": [
-    "Gaming Set (TODO: hvilket?)"
-  ],
+  "tools": [],
   "baseLevel": 4,
-  "todos": [
-    {
-      "id": "fighting-style",
-      "text": "Velg fighting style (level 2-feature). Dueling (+2 skade) er anbefalt; alternativer: Protection, Blessed Warrior."
-    },
-    {
-      "id": "prepared",
-      "text": "Velg prepared spells i spell-lista (5 på level 4)."
-    },
-    {
-      "id": "gaming-set",
-      "text": "Hvilket Gaming Set har du fra Noble? Notér det i utstyr."
-    },
-    {
-      "id": "guidance",
-      "text": "Hvor kommer Guidance fra? Kryss av cantrips du faktisk har."
-    },
-    {
-      "id": "backstory",
-      "text": "Backstory: legg inn når du har den."
-    }
-  ]
+  "todos": []
 }

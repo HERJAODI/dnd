@@ -38,8 +38,9 @@ function reminders() {
   for (let l = D.baseLevel + 1; l <= S.level; l++) {
     const head = 'Level ' + l, p = l - 1;
     out.push({ id: `lv${l}:hp`, kind: 'choice', head, text: `Rull HP: d10 + Con-mod (${sgn(M('con'))}), eller snitt 6 + Con. Oppdater maks HP i Rediger-modus.` });
-    if (prepMax(l) > prepMax(p)) out.push({ id: `lv${l}:prep`, kind: 'choice', head, text: `Du kan nå ha ${prepMax(l)} prepared spells (+${prepMax(l) - prepMax(p)}). Velg i spell-lista.` });
-    if (slots(l).length > slots(p).length) out.push({ id: `lv${l}:slot`, kind: 'choice', head, text: `Nytt spell slot-nivå ${slots(l).length}: se gjennom og velg spells på dette nivået.` });
+    const sl = slots(l).map((n, i) => `${n}× nivå ${i + 1}`).join(', ');
+    if (prepMax(l) > prepMax(p) || slots(l).length > slots(p).length) out.push({ id: `lv${l}:spells`, kind: 'auto', head, text: `Spell slots: ${sl}. Prepared spells: ${prepMax(l)}.` });
+    out.push({ id: `lv${l}:bw`, kind: 'auto', head, text: 'Valgfritt: du kan bytte en Blessed Warrior-cantrip (Guidance / Sacred Flame).' });
     if (Math.ceil(l / 4) > Math.ceil(p / 4)) out.push({ id: `lv${l}:prof`, kind: 'auto', head, text: `Proficiency bonus er nå ${sgn(Math.ceil(l / 4) + 1)} (oppdatert automatisk).` });
     const lv = D.levelup[l] || {};
     (lv.choice || []).forEach((t, i) => out.push({ id: `lv${l}:c${i}`, kind: 'choice', head, text: t }));
@@ -84,7 +85,7 @@ ${cell('Speed', edit ? num('speed', S.speed) : S.speed)}
 ${cell('Prof.', sgn(P))}
 ${cell('Passive Perc.', pass)}
 </section>
-<p class="meta">Size ${esc(D.size)} · Språk: ${esc(D.languages.join(', '))} · Verktøy: ${esc(D.tools.join(', '))}</p>
+<p class="meta">Size ${esc(D.size)} · Språk: ${esc(D.languages.join(', '))} ${D.tools.length ? ' · Verktøy: ' + esc(D.tools.join(', ')) : ''}</p>
 <h2 id="todo">Level-up og ting å ta stilling til</h2>${remHtml}
 <h2>Ability scores</h2><section class="abs">${abil}</section>
 <h2>Skills</h2><ul class="skills">${skills}</ul>
