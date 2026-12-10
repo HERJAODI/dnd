@@ -31,3 +31,12 @@ summary{font-weight:600;cursor:pointer}details p{margin:.5em 0 0;color:var(--mut
 footer{color:var(--muted);font-size:.8rem;padding:32px 0 8px;display:flex;justify-content:space-between}
 footer button{font:inherit;background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:2px 8px}
 @media(max-width:420px){.skills{columns:1}}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.fl button{font:inherit;font-size:.85rem;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg)}
+.fl button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.sp{display:flex;gap:10px;align-items:flex-start}.sp>div{flex:1;min-width:0}
+.sp.on{border-color:var(--accent)}
+.pick input{width:24px;height:24px;accent-color:var(--accent);margin:2px 0 0}
+.tag{font-size:.7rem;font-style:normal;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:4px}
+.sp details{background:none;border:0;padding:0;margin:4px 0 0}.sp details p{font-size:.9rem}
+.empty{color:var(--muted);display:none}

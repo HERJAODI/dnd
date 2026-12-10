@@ -22,9 +22,25 @@ const skills = Object.entries(c.allSkills).map(([n, a]) => {
 const slots = Object.entries(c.spellSlots).map(([lvl, n]) =>
   `<div class="slots">Nivå ${lvl}: ${Array.from({ length: n }, (_, i) => `<label><input type="checkbox" data-k="slot${lvl}-${i}"></label>`).join('')}</div>`).join('');
 
-const spellLevels = [...new Set(c.spells.map(s => s.level))].sort();
-const spells = spellLevels.map(l => `<h3>${l === 0 ? 'Cantrips' : 'Nivå ' + l}</h3><ul class="spells">` +
-  c.spells.filter(s => s.level === l).map(s => `<li data-s="${esc((s.name + ' ' + s.text).toLowerCase())}"><b>${esc(s.name)}</b>${s.oath ? ' <i class="oath">oath</i>' : ''}<small>${esc(s.meta)}</small><p>${esc(s.text)}</p></li>`).join('') + '</ul>').join('');
+const SP = JSON.parse(readFileSync('data/spells.json', 'utf8'));
+const NOTES = JSON.parse(readFileSync('data/spell-notes.json', 'utf8'));
+const { preparedMax, alwaysPrepared } = c.spellcasting;
+const maxSlot = Math.max(...Object.keys(c.spellSlots).map(Number));
+const short = s => NOTES[s.name] || (s.desc.split(/(?<=\.)\s/)[0].slice(0, 160));
+const spellCard = s => {
+  const always = alwaysPrepared.includes(s.name);
+  const tags = [s.conc ? 'Conc.' : '', s.ritual ? 'Ritual' : ''].filter(Boolean).map(t => `<i class="tag">${t}</i>`).join('');
+  const full = esc(s.desc).replace(/\n+/g, '<br>') + (s.higher ? `<br><b>Høyere nivå:</b> ${esc(s.higher)}` : '') +
+    `<br><small>Komponenter: ${esc(s.comps)}${s.material ? ' (' + esc(s.material) + ')' : ''}</small>`;
+  return `<li class="sp${always ? ' always' : ''}" data-l="${s.level}" data-s="${esc((s.name + ' ' + short(s)).toLowerCase())}">
+<label class="pick"><input type="checkbox" ${always ? 'checked disabled' : `data-k="prep-${esc(s.name)}" data-prep`}></label>
+<div><b>${esc(s.name)}</b> ${always ? '<i class="tag oath">alltid</i>' : ''}${tags}
+<small>${esc(s.school)} · ${esc(s.time.split(',')[0])} · ${esc(s.range)} · ${esc(s.duration)}</small>
+<p>${esc(short(s))}</p><details><summary>Full tekst</summary><p>${full}</p></details></div></li>`;
+};
+const levels = [...new Set(SP.map(s => s.level))].sort((x, y) => x - y);
+const spells = `<div class="fl"><button data-l="now" class="on">Kan caste nå</button><button data-l="0">Cantrips</button>${levels.map(l => `<button data-l="${l}">Nivå ${l}</button>`).join('')}<button data-l="prep">Kun prepared</button></div>
+<p class="meta" id="cnt"></p><ul class="spells">${SP.map(spellCard).join('')}</ul><p class="empty" id="none">Ingen treff.</p>`;
 
 const html = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8">
@@ -57,8 +73,20 @@ const html = `<!doctype html>
 const g=k=>{try{return localStorage.getItem(k)}catch{}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 document.querySelectorAll('[data-k]').forEach(e=>{const v=g('dnd-'+e.dataset.k);if(v!==null){e.type==='checkbox'?e.checked=v==='1':e.value=v}
 e.onchange=()=>s('dnd-'+e.dataset.k,e.type==='checkbox'?(e.checked?'1':'0'):e.value)});
-document.getElementById('reset').onclick=()=>{document.querySelectorAll('[data-k]').forEach(e=>{e.type==='checkbox'?e.checked=false:e.value=${c.hpMax};e.onchange()})};
-const q=document.getElementById('q');q.oninput=()=>{const t=q.value.toLowerCase().trim();document.querySelectorAll('.spells li').forEach(li=>li.hidden=!li.dataset.s.includes(t))};
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('[data-k]:not([data-prep])').forEach(e=>{e.type==='checkbox'?e.checked=false:e.value=${c.hpMax};e.onchange()})};
+const q=document.getElementById('q'),btns=[...document.querySelectorAll('.fl button')],items=[...document.querySelectorAll('.sp')];let mode='now';
+const MAXSLOT=${maxSlot},PMAX=${preparedMax};
+function f(){const t=q.value.toLowerCase().trim();let n=0;
+items.forEach(li=>{const l=+li.dataset.l,cb=li.querySelector('input'),on=cb.checked;
+const lv=mode==='now'?l<=MAXSLOT:mode==='prep'?on:l===+mode;
+const ok=lv&&li.dataset.s.includes(t);li.hidden=!ok;if(ok)n++;li.classList.toggle('on',on)});
+document.getElementById('none').style.display=n?'none':'block';
+const p=document.querySelectorAll('.sp:not(.always):not([data-l="0"]) input:checked').length;
+document.getElementById('cnt').textContent='Prepared (utenom alltid-prepared): '+p+' / '+PMAX;
+document.getElementById('cnt').style.color=p>PMAX?'#c0392b':''}
+q.oninput=f;btns.forEach(b=>b.onclick=()=>{mode=b.dataset.l;btns.forEach(x=>x.classList.toggle('on',x===b));f()});
+document.querySelectorAll('[data-prep]').forEach(e=>e.addEventListener('change',f));
+f();
 </script></body></html>`;
 
 rmSync('dist', { recursive: true, force: true });

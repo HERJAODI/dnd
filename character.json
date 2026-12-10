@@ -110,35 +110,22 @@
       "text": "Du kan cantrippet Light (Cha)."
     },
     {
-      "name": "Aasimar: Celestial Revelation",
-      "text": "Bonushandling, 1 min, 1 gang per long rest. Velg Heavenly Wings (flyvehastighet = speed), Inner Radiance (lys + radiant skade rundt deg) eller Necrotic Shroud (frykt). Ekstra skade +2 én gang per tur. TODO: hvilken variant?"
+      "name": "Aasimar: Celestial Revelation (Heavenly Wings)",
+      "text": "Bonushandling, 1 min, 1 gang per long rest. Vinger: flyvehastighet lik speed (30 ft). Én gang per tur får du +2 ekstra skade (radiant) på et treff eller en spell."
     }
   ],
   "spellSlots": {
     "1": 3
   },
-  "spells": [
-    {
-      "level": 1,
-      "name": "Divine Smite",
-      "oath": false,
-      "meta": "Bonus action · Self · Instant",
-      "text": "Rett etter et melee-treff: +2d8 radiant (+1d8 per slot over nivå 1, +1d8 mot fiend/undead). Alltid prepared."
-    },
-    {
-      "level": 1,
-      "name": "Guiding Bolt",
-      "oath": true,
-      "meta": "Action · 120 ft · 1 runde",
-      "text": "Spell attack, 4d6 radiant. Neste angrep mot målet har fordel."
-    },
-    {
-      "level": 1,
-      "name": "Heroism",
-      "oath": true,
-      "meta": "Action · Touch · Conc. 1 min",
-      "text": "Mål er immun mot Frightened og får temp HP (Cha-mod) hver tur."
-    }
-  ],
-  "notes": "TODO: prepared spells (6 totalt, to er oath), fighting style, feat, backstory. 2024-regler."
+  "notes": "TODO: velg prepared spells (6), fighting style og backstory.",
+  "spellcasting": {
+    "ability": "cha",
+    "preparedMax": 6,
+    "alwaysPrepared": [
+      "Divine Smite",
+      "Guiding Bolt",
+      "Heroism",
+      "Light"
+    ]
+  }
 }

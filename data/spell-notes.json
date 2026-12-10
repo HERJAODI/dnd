@@ -1,0 +1,23 @@
+{
+ "Bless": "Opptil 3 skapninger får +1d4 på angrep og saves.",
+ "Command": "Ett ord: Approach, Drop, Flee, Grovel eller Halt. Wis-save, ellers adlyder målet neste tur.",
+ "Cure Wounds": "Berør: heal 2d8 + Cha-mod. +2d8 per slot over nivå 1.",
+ "Detect Evil and Good": "Sanser aberrations, celestials, elementals, fey, fiends, undead og hellige/vanhellige steder innen 30 ft.",
+ "Detect Magic": "Sanser magi innen 30 ft, og du kan se hvilken skole den tilhører.",
+ "Detect Poison and Disease": "Sanser gift, giftige skapninger og magiske sykdommer innen 30 ft.",
+ "Divine Favor": "Bonushandling: våpenangrepene dine gjør +1d4 radiant i 1 min.",
+ "Divine Smite": "Bonushandling rett etter melee-treff: +2d8 radiant (+1d8 mot fiend/undead). +1d8 per slot over nivå 1.",
+ "Guiding Bolt": "Spell attack, 4d6 radiant. Neste angrep mot målet har fordel. +1d6 per slot over nivå 1.",
+ "Heroism": "Mål er immun mot Frightened og får temp HP (Cha-mod) i starten av hver tur.",
+ "Protection from Evil and Good": "Berør: aberrations, celestials, elementals, fey, fiends og undead har disadvantage mot målet, og kan ikke charme/skremme/besette.",
+ "Purify Food and Drink": "Fjerner gift og sykdom fra mat og drikke i en 5 ft radius.",
+ "Searing Smite": "Bonushandling rett etter melee-treff: +1d6 fire, og målet tar 1d6 hver tur til det klarer en Con-save.",
+ "Shield of Faith": "Bonushandling: +2 AC på en skapning innen 60 ft i 10 min.",
+ "Guidance": "Berør: målet legger +1d4 på én ability check innen 1 min. Conc.",
+ "Light": "Berør et objekt: lyser i 20 ft (dim 20 ft til). Varer 1 time. (Aasimar Light Bearer)",
+ "Mending": "Reparerer ett brudd eller rift i et objekt. Tar 1 minutt.",
+ "Resistance": "Berør: målet legger +1d4 på én saving throw innen 1 min. Conc.",
+ "Sacred Flame": "Mål innen 60 ft: Dex-save eller 1d8 radiant (ignorerer cover). Skalerer ved level 5.",
+ "Spare the Dying": "Berør: stabiliserer en skapning på 0 HP.",
+ "Thaumaturgy": "Små overnaturlige effekter (stemme, flammer, skjelving …) i opptil 1 min."
+}
