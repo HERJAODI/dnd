@@ -1,0 +1,86 @@
+{
+ "5": {
+  "auto": [
+   "Extra Attack: angrip to ganger med Attack-handlingen.",
+   "Faithful Steed: du kan kaste Find Steed 1 gang per long rest uten spell slot.",
+   "Glory-oath: Enhance Ability og Magic Weapon er nå alltid prepared (teller ikke mot grensen)."
+  ]
+ },
+ "6": {
+  "auto": [
+   "Aura of Protection: du og allierte innen 10 ft får Cha-mod på alle saves."
+  ]
+ },
+ "7": {
+  "auto": [
+   "Aura of Alacrity (Glory): +10 ft speed til deg, og allierte i auraen får det også."
+  ]
+ },
+ "8": {
+  "choice": [
+   "Ability Score Improvement eller feat. Endre stats i Rediger-modus, og legg feat'en i notatene dine."
+  ]
+ },
+ "9": {
+  "auto": [
+   "Abjure Foes: Frightened-effekt via Channel Divinity.",
+   "Glory-oath: Haste og Protection from Energy er nå alltid prepared."
+  ]
+ },
+ "10": {
+  "auto": [
+   "Aura of Courage: du og allierte innen 10 ft kan ikke være Frightened."
+  ]
+ },
+ "11": {
+  "auto": [
+   "Radiant Strikes: melee-treff gir +1d8 radiant.",
+   "Channel Divinity: 3 bruk."
+  ]
+ },
+ "12": {
+  "choice": [
+   "Ability Score Improvement eller feat."
+  ]
+ },
+ "13": {
+  "auto": [
+   "Glory-oath: Compulsion og Freedom of Movement er nå alltid prepared."
+  ]
+ },
+ "14": {
+  "auto": [
+   "Restoring Touch: Lay on Hands kan også fjerne conditions (5 HP per condition)."
+  ]
+ },
+ "15": {
+  "auto": [
+   "Glorious Defense (Glory): reaction som gir en alliert bonus til AC og lar deg kontre."
+  ]
+ },
+ "16": {
+  "choice": [
+   "Ability Score Improvement eller feat."
+  ]
+ },
+ "17": {
+  "auto": [
+   "Glory-oath: Commune og Flame Strike er nå alltid prepared."
+  ]
+ },
+ "18": {
+  "auto": [
+   "Aura-radius øker til 30 ft."
+  ]
+ },
+ "19": {
+  "choice": [
+   "Epic Boon feat: velg en og noter den."
+  ]
+ },
+ "20": {
+  "auto": [
+   "Living Legend (Glory): se features."
+  ]
+ }
+}

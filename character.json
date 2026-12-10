@@ -70,28 +70,33 @@
       "text": "Pool på {lay} HP (5 × level), fylles på ved long rest. Bonushandling: berør og bruk fra poolen for å heale. 5 HP fra poolen fjerner Poisoned."
     },
     {
+      "name": "Channel Divinity ({cd} bruk)",
+      "text": "{cd} bruk, 1 tilbake ved short rest, alle ved long rest. Brukes til Divine Sense, Peerless Athlete og Inspiring Smite.",
+      "minLevel": 3
+    },
+    {
       "name": "Weapon Mastery: Longsword (Sap)",
       "text": "Treff gir målet disadvantage på neste angrepsrull før starten på din neste tur."
     },
     {
-      "name": "Channel Divinity (2 bruk)",
-      "text": "2 bruk, 1 tilbake ved short rest, alle ved long rest. Brukes til Divine Sense, Peerless Athlete og Inspiring Smite."
-    },
-    {
       "name": "Divine Sense",
-      "text": "Koster 1 Channel Divinity. Kjenn celestials, fiends og undead innen 60 ft i 10 min."
+      "text": "Koster 1 Channel Divinity. Kjenn celestials, fiends og undead innen 60 ft i 10 min.",
+      "minLevel": 3
     },
     {
       "name": "Peerless Athlete (Glory)",
-      "text": "Bonushandling, 1 Channel Divinity. I 1 time: fordel på Athletics og Acrobatics, +10 ft hopp."
+      "text": "Bonushandling, 1 Channel Divinity. I 1 time: fordel på Athletics og Acrobatics, +10 ft hopp.",
+      "minLevel": 3
     },
     {
       "name": "Inspiring Smite (Glory)",
-      "text": "Rett etter Divine Smite, 1 Channel Divinity: del ut temp HP på 2d8 + {level} fordelt på allierte innen 30 ft."
+      "text": "Rett etter Divine Smite, 1 Channel Divinity: del ut temp HP på 2d8 + {level} fordelt på allierte innen 30 ft.",
+      "minLevel": 3
     },
     {
       "name": "Paladin's Smite",
-      "text": "Divine Smite er alltid prepared, og du kan kaste den 1 gang per long rest uten spell slot."
+      "text": "Divine Smite er alltid prepared, og du kan kaste den 1 gang per long rest uten spell slot.",
+      "minLevel": 2
     },
     {
       "name": "Aasimar: Darkvision",
@@ -111,7 +116,8 @@
     },
     {
       "name": "Aasimar: Celestial Revelation (Heavenly Wings)",
-      "text": "Bonushandling, 1 min, 1 gang per long rest. Vinger: flyvehastighet lik speed (30 ft). Én gang per tur får du +2 ekstra skade (radiant) på et treff eller en spell."
+      "text": "Bonushandling, 1 min, 1 gang per long rest. Vinger: flyvehastighet lik speed (30 ft). Én gang per tur får du +2 ekstra skade (radiant) på et treff eller en spell.",
+      "minLevel": 3
     },
     {
       "name": "Extra Attack",
@@ -129,14 +135,49 @@
       "text": "Deg og allierte innen 10 ft: bonus på alle saves lik Cha-mod ({cha}). Virker bare mens du er bevisst."
     },
     {
-      "name": "Aura of Courage",
-      "minLevel": 7,
-      "text": "Deg og allierte innen 10 ft kan ikke være Frightened."
-    },
-    {
       "name": "Aura of Alacrity (Glory)",
       "minLevel": 7,
       "text": "Speed +10 ft. Allierte som går inn i eller starter turen i auraen (10 ft) får +10 ft speed til slutten av neste tur."
+    },
+    {
+      "name": "Abjure Foes",
+      "minLevel": 9,
+      "text": "Magic action, 1 Channel Divinity: opptil Cha-mod ({cha}) skapninger innen 60 ft gjør Wis-save eller blir Frightened i 1 min (eller til de tar skade)."
+    },
+    {
+      "name": "Aura of Courage",
+      "minLevel": 10,
+      "text": "Deg og allierte innen 10 ft kan ikke være Frightened."
+    },
+    {
+      "name": "Radiant Strikes",
+      "minLevel": 11,
+      "text": "Melee-treff med våpen eller unarmed gjør +1d8 radiant."
+    },
+    {
+      "name": "Restoring Touch",
+      "minLevel": 14,
+      "text": "Lay on Hands kan også fjerne Blinded, Charmed, Deafened, Frightened, Paralyzed eller Stunned (5 HP fra poolen per condition)."
+    },
+    {
+      "name": "Glorious Defense (Glory)",
+      "minLevel": 15,
+      "text": "Reaction når deg eller en du ser innen 10 ft blir truffet: legg Cha-mod ({cha}) til AC. Bommer angrepet kan du slå tilbake. Cha-mod bruk per long rest."
+    },
+    {
+      "name": "Aura-radius 30 ft",
+      "minLevel": 18,
+      "text": "Auraene dine (Protection, Courage, Alacrity) når nå 30 ft."
+    },
+    {
+      "name": "Epic Boon",
+      "minLevel": 19,
+      "text": "Velg en Epic Boon-feat."
+    },
+    {
+      "name": "Living Legend (Glory)",
+      "minLevel": 20,
+      "text": "Bonushandling, 1 min, 1 gang per long rest: fordel på Cha-checks, gjør en bom til treff 1 gang, og snu en feilet save til suksess 1 gang. (Sjekk nøyaktig tekst i boka.)"
     }
   ],
   "notes": "TODO: velg prepared spells, fighting style og backstory.",
@@ -148,11 +189,40 @@
       "Guiding Bolt": 3,
       "Heroism": 3,
       "Enhance Ability": 5,
-      "Magic Weapon": 5
+      "Magic Weapon": 5,
+      "Haste": 9,
+      "Protection from Energy": 9,
+      "Compulsion": 13,
+      "Freedom of Movement": 13,
+      "Commune": 17,
+      "Flame Strike": 17
     }
   },
   "background": "Noble",
   "tools": [
     "Gaming Set (TODO: hvilket?)"
+  ],
+  "baseLevel": 4,
+  "todos": [
+    {
+      "id": "fighting-style",
+      "text": "Velg fighting style (level 2-feature). Dueling (+2 skade) er anbefalt; alternativer: Protection, Blessed Warrior."
+    },
+    {
+      "id": "prepared",
+      "text": "Velg prepared spells i spell-lista (5 på level 4)."
+    },
+    {
+      "id": "gaming-set",
+      "text": "Hvilket Gaming Set har du fra Noble? Notér det i utstyr."
+    },
+    {
+      "id": "guidance",
+      "text": "Hvor kommer Guidance fra? Kryss av cantrips du faktisk har."
+    },
+    {
+      "id": "backstory",
+      "text": "Backstory: legg inn når du har den."
+    }
   ]
 }

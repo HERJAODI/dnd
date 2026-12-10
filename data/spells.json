@@ -504,6 +504,20 @@
   "higher": "You automatically end a spell on the target if the spell's level is equal to or less than the level of the spell slot you use."
  },
  {
+  "name": "Haste",
+  "level": 3,
+  "school": "Transmutation",
+  "time": "Action",
+  "range": "30 feet",
+  "duration": "up to 1 minute",
+  "conc": true,
+  "ritual": false,
+  "comps": "V, S, M",
+  "material": "a shaving of licorice root",
+  "desc": "Choose a willing creature that you can see within range. Until the spell ends, the target's Speed is doubled, it gains a +2 bonus to Armor Class, it has Advantage on Dexterity saving throws, and it gains an additional action on each of its turns. That action can be used to take only the Attack (one attack only), Dash, Disengage, Hide, or Utilize action.\n  When the spell ends, the target is Incapacitated and has a Speed of 0 until the end of its next turn, as a wave of lethargy washes over it.",
+  "higher": ""
+ },
+ {
   "name": "Magic Circle",
   "level": 3,
   "school": "Abjuration",
@@ -516,6 +530,20 @@
   "material": "salt and powdered silver worth 100+ GP, which the spell consumes",
   "desc": "You create a 10-foot-radius, 20-foot-tall Cylinder of magical energy centered on a point on the ground that you can see within range. Glowing runes appear wherever the Cylinder intersects with the floor or other surface.\n  Choose one or more of the following types of creatures: Celestials, Elementals, Fey, Fiends, or Undead. The circle affects a creature of the chosen type in the following ways: • The creature can't willingly enter the Cylinder by nonmagical means. If the creature tries to use teleportation or interplanar travel to do so, it must first succeed on a Charisma saving throw. • The creature has Disadvantage on attack rolls against targets within the Cylinder. • Targets within the Cylinder can't be possessed by or gain the Charmed or Frightened condition from the creature.\n  Each time you cast this spell, you can cause its magic to operate in the reverse direction, preventing a creature of the specified type from leaving the Cylinder and protecting targets outside it.",
   "higher": "The duration increases by 1 hour for each spell slot level above 3."
+ },
+ {
+  "name": "Protection from Energy",
+  "level": 3,
+  "school": "Abjuration",
+  "time": "Action",
+  "range": "Touch",
+  "duration": "up to 1 hour",
+  "conc": true,
+  "ritual": false,
+  "comps": "V, S",
+  "material": "",
+  "desc": "For the duration, the willing creature you touch has Resistance to one damage type of your choice: Acid, Cold, Fire, Lightning, or Thunder.",
+  "higher": ""
  },
  {
   "name": "Remove Curse",
@@ -574,6 +602,20 @@
   "higher": "You can target one additional creature for each spell slot level above 4."
  },
  {
+  "name": "Compulsion",
+  "level": 4,
+  "school": "Enchantment",
+  "time": "Action",
+  "range": "30 feet",
+  "duration": "up to 1 minute",
+  "conc": true,
+  "ritual": false,
+  "comps": "V, S",
+  "material": "",
+  "desc": "Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Charmed condition until the spell ends.\n  For the duration, you can take a Bonus Action to designate a direction that is horizontal to you. Each Charmed target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success.",
+  "higher": ""
+ },
+ {
   "name": "Death Ward",
   "level": 4,
   "school": "Abjuration",
@@ -586,6 +628,20 @@
   "material": "",
   "desc": "You touch a creature and grant it a measure of protection from death. The first time the target would drop to 0 Hit Points before the spell ends, the target instead drops to 1 Hit Point, and the spell ends.\n  If the spell is still in effect when the target is subjected to an effect that would kill it instantly without dealing damage, that effect is negated against the target, and the spell ends.",
   "higher": ""
+ },
+ {
+  "name": "Freedom of Movement",
+  "level": 4,
+  "school": "Abjuration",
+  "time": "Action",
+  "range": "Touch",
+  "duration": "1 hour",
+  "conc": false,
+  "ritual": false,
+  "comps": "V, S, M",
+  "material": "a leather strap",
+  "desc": "You touch a willing creature. For the duration, the target's movement is unaffected by Difficult Terrain, and spells and other magical effects can neither reduce the target's Speed nor cause the target to have the Paralyzed or Restrained conditions. The target also has a Swim Speed equal to its Speed. In addition, the target can spend 5 feet of movement to automatically escape from nonmagical restraints, such as manacles or a creature imposing the Grappled condition on it.",
+  "higher": "You can target one additional creature for each spell slot level above 4."
  },
  {
   "name": "Locate Creature",
@@ -602,6 +658,20 @@
   "higher": ""
  },
  {
+  "name": "Commune",
+  "level": 5,
+  "school": "Divination",
+  "time": "1 minute",
+  "range": "Self",
+  "duration": "1 minute",
+  "conc": false,
+  "ritual": true,
+  "comps": "V, S, M",
+  "material": "incense",
+  "desc": "You contact a deity or a divine proxy and ask up to three questions that can be answered with yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question.\n  Divine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead.\n  If you cast the spell more than once before finishing a Long Rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer.",
+  "higher": ""
+ },
+ {
   "name": "Dispel Evil and Good",
   "level": 5,
   "school": "Abjuration",
@@ -614,6 +684,20 @@
   "material": "powdered silver and iron",
   "desc": "For the duration, Celestials, Elementals, Fey, Fiends, and Undead have Disadvantage on attack rolls against you. You can end the spell early by using either of the following special functions.\n  Break Enchantment. As a Magic action, you touch a creature that is possessed by or has the Charmed or Frightened condition from one or more creatures of the types above. The target is no longer possessed, Charmed, or Frightened by such creatures.\n  Dismissal. As a Magic action, you target one creature you can see within 5 feet of you that has one of the creature types above. The target must succeed on a Charisma saving throw or be sent back to its home plane if it isn't there already. If they aren't on their home plane, Undead are sent to the Shadowfell, and Fey are sent to the Feywild.",
   "higher": ""
+ },
+ {
+  "name": "Flame Strike",
+  "level": 5,
+  "school": "Evocation",
+  "time": "Action",
+  "range": "60 feet",
+  "duration": "Instantaneous",
+  "conc": false,
+  "ritual": false,
+  "comps": "V, S, M",
+  "material": "a pinch of sulfur",
+  "desc": "A vertical column of brilliant fire roars down from above. Each creature in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range makes a Dexterity saving throw, taking 5d6 Fire damage and 5d6 Radiant damage on a failed save or half as much damage on a successful one.",
+  "higher": "The Fire damage and the Radiant damage increase by 1d6 for each spell slot level above 5."
  },
  {
   "name": "Geas",
