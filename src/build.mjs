@@ -31,7 +31,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(c.name)}</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<header class="hero"><img src="portrait.jpg" alt="" onerror="this.remove()"><div>
+<header class="hero"><img src="seraphel.png" alt="" onerror="this.remove()"><div>
 <h1>${esc(c.name)}</h1><p class="meta">${esc(c.race)} ${esc(c.class)} ${c.level} · ${esc(c.subclass)}</p></div></header>
 
 <section class="stats">
