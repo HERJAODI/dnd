@@ -1,5 +1,5 @@
 // Bygger karakterark: character.json + static/* -> dist/
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 
 const c = JSON.parse(readFileSync('character.json', 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -50,9 +50,9 @@ const spells = `<div class="fl"><button data-l="now" class="on">Kan caste nå</b
 const html = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(c.name)}</title><link rel="stylesheet" href="style.css"></head>
+<title>${esc(c.name)}</title><style>${readFileSync("static/style.css", "utf8")}</style></head>
 <body><main>
-<header class="hero"><img src="seraphel.png" alt="" onerror="this.remove()"><div>
+<header class="hero"><img src="data:image/png;base64,${readFileSync("static/seraphel.png").toString("base64")}" alt=""><div>
 <h1>${esc(c.name)}</h1><p class="meta">${esc(c.race)} ${esc(c.class)} ${c.level} · ${esc(c.subclass)} · ${esc(c.background)}</p></div></header>
 
 <section class="stats">
@@ -96,6 +96,5 @@ f();
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
-cpSync('static', 'dist', { recursive: true });
 writeFileSync('dist/index.html', html);
 console.log(`Bygget ${c.name} -> dist/`);

@@ -1,1 +1,14 @@
-{ "name": "dnd", "private": true, "type": "module", "scripts": { "build": "node src/build.mjs", "dev": "node src/build.mjs && npx --yes serve dist" } }
+{
+  "name": "dnd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/build.mjs && npx --yes serve dist",
+    "build:locked": "node src/build.mjs && npx staticrypt dist/index.html -p \"$SITE_PASSWORD\" -d dist --remember 30 --template-title \"Seraphel Brightwing\" --template-instructions \"Skriv inn passordet for å se karakterarket.\" --template-button \"Åpne\" --template-placeholder \"Passord\" --template-color-primary \"#a8741a\" --template-color-secondary \"#241d14\""
+  },
+  "devDependencies": {
+    "staticrypt": "^3.5.4",
+    "yargs": "^17.7.3"
+  }
+}
