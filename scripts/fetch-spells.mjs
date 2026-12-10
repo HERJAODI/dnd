@@ -5,7 +5,7 @@ const j = u => fetch(B + u).then(r => r.json());
 const list = (await j('/api/2024/classes/paladin/spells')).results.map(s => s.url);
 // Cantrips: paladin har ingen selv, men Blessed Warrior / Magic Initiate bruker cleric-lista
 for (const s of (await j('/api/2024/classes/cleric/spells')).results) if (s.level === 0) list.push(s.url);
-for (const extra of ['/api/2024/spells/guiding-bolt']) if (!list.includes(extra)) list.push(extra); // Glory oath-spell
+for (const extra of ['/api/2024/spells/guiding-bolt', '/api/2024/spells/enhance-ability']) if (!list.includes(extra)) list.push(extra); // Glory oath-spell
 const out = [];
 for (const u of list) {
   const s = await j(u);

@@ -6,6 +6,12 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const mod = s => Math.floor((s - 10) / 2);
 const sgn = n => (n >= 0 ? '+' : '') + n;
 const prof = Math.ceil(c.level / 4) + 1;
+// 2024 Paladin: spell slots per level (index = slot-nivå 1..5) og antall prepared spells
+const SLOT_TBL = [[2],[2],[3],[3],[4,2],[4,2],[4,3],[4,3],[4,3,2],[4,3,2],[4,3,3],[4,3,3],[4,3,3,1],[4,3,3,1],[4,3,3,2],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2]];
+const PREP_TBL = [2,3,4,5,6,6,7,7,9,9,10,10,11,11,12,12,14,14,15,15];
+const spellSlots = Object.fromEntries(SLOT_TBL[c.level - 1].map((n, i) => [i + 1, n]));
+const preparedMax = PREP_TBL[c.level - 1];
+const alwaysPrepared = Object.entries(c.spellcasting.alwaysPrepared).filter(([, l]) => l <= c.level).map(([n]) => n);
 const A = c.abilities, M = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, mod(v)]));
 const passive = 10 + M.wis + (c.skills.Perception ? prof : 0);
 
@@ -19,13 +25,12 @@ const skills = Object.entries(c.allSkills).map(([n, a]) => {
   return `<li class="${p ? 'p' : ''}"><span>${p ? '●' : '○'} ${esc(n)} <small>${a.toUpperCase()}</small></span><b>${sgn(M[a] + (p ? prof : 0))}</b></li>`;
 }).join('');
 
-const slots = Object.entries(c.spellSlots).map(([lvl, n]) =>
+const slots = Object.entries(spellSlots).map(([lvl, n]) =>
   `<div class="slots">Nivå ${lvl}: ${Array.from({ length: n }, (_, i) => `<label><input type="checkbox" data-k="slot${lvl}-${i}"></label>`).join('')}</div>`).join('');
 
 const SP = JSON.parse(readFileSync('data/spells.json', 'utf8'));
 const NOTES = JSON.parse(readFileSync('data/spell-notes.json', 'utf8'));
-const { preparedMax, alwaysPrepared } = c.spellcasting;
-const maxSlot = Math.max(...Object.keys(c.spellSlots).map(Number));
+const maxSlot = Math.max(...Object.keys(spellSlots).map(Number));
 const short = s => NOTES[s.name] || (s.desc.split(/(?<=\.)\s/)[0].slice(0, 160));
 const spellCard = s => {
   const always = alwaysPrepared.includes(s.name);
@@ -63,7 +68,7 @@ const html = `<!doctype html>
 <h2>Ability scores</h2><section class="abs">${abil}</section>
 <h2>Skills</h2><ul class="skills">${skills}</ul>
 <h2>Utstyr</h2><ul class="plain">${c.equipment.map(e => `<li>${esc(e)}</li>`).join('')}</ul>
-<h2>Features</h2>${c.features.map(f => `<details><summary>${esc(f.name)}</summary><p>${esc(f.text)}</p></details>`).join('')}
+<h2>Features</h2>${c.features.filter(f => (f.minLevel || 1) <= c.level).map(f => `<details><summary>${esc(f.name)}</summary><p>${esc(f.text.replace('{lay}', 5 * c.level).replace('{level}', c.level).replace('{cha}', sgn(M.cha)))}</p></details>`).join('')}
 <h2>Spells</h2>${slots}
 <input id="q" type="search" placeholder="Søk i spells …" autocomplete="off">${spells}
 <p class="meta">${esc(c.notes || '')}</p>

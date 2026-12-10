@@ -19,5 +19,17 @@
  "Resistance": "Berør: målet legger +1d4 på én saving throw innen 1 min. Conc.",
  "Sacred Flame": "Mål innen 60 ft: Dex-save eller 1d8 radiant (ignorerer cover). Skalerer ved level 5.",
  "Spare the Dying": "Berør: stabiliserer en skapning på 0 HP.",
- "Thaumaturgy": "Små overnaturlige effekter (stemme, flammer, skjelving …) i opptil 1 min."
+ "Thaumaturgy": "Små overnaturlige effekter (stemme, flammer, skjelving …) i opptil 1 min.",
+ "Aid": "Opptil 3 skapninger: +5 max HP og nåværende HP i 8 timer. +5 per slot over nivå 2.",
+ "Enhance Ability": "Berør: fordel på ability checks med valgt ability (Str, Dex, Int, Wis eller Cha). Conc. 1 time. (Glory oath, level 5)",
+ "Find Steed": "Kaller en Large steed (Otherworldly Steed). Fast kamerat til den dør. Du kan kaste den 1 gang per long rest gratis (Faithful Steed).",
+ "Gentle Repose": "Berør et lik: det råtner ikke og kan ikke bli undead i 10 dager. Ritual.",
+ "Lesser Restoration": "Bonushandling, berør: fjerner Blinded, Deafened, Paralyzed eller Poisoned.",
+ "Locate Object": "Kjenner retningen til et kjent objekt innen 1000 ft. Conc. 10 min.",
+ "Magic Weapon": "Bonushandling: et våpen blir magisk med +1 til angrep og skade i 1 time. (Glory oath, level 5)",
+ "Prayer of Healing": "10 min å kaste: opptil 5 skapninger får short rest og heler 2d8. Kan bare påvirke hver skapning 1 gang per long rest.",
+ "Protection from Poison": "Berør: fjerner Poisoned, og gir fordel mot Poisoned og resistance mot poison-skade i 1 time.",
+ "Shining Smite": "Bonushandling rett etter melee-treff: +2d6 radiant, og målet lyser og alle angrep mot det har fordel. Conc. 1 min.",
+ "Warding Bond": "Berør en villig skapning: +1 AC og saves og resistance mot all skade, men du tar samme skade. 1 time.",
+ "Zone of Truth": "15 ft sfære innen 60 ft: de som feiler Cha-save kan ikke fortelle en bevisst løgn. 10 min."
 }
