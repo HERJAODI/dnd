@@ -28,7 +28,7 @@ const slots = lv => SLOT_TBL[(lv || S.level) - 1];
 const prepMax = lv => PREP_TBL[(lv || S.level) - 1];
 const always = () => Object.entries(D.alwaysPrepared).filter(([, l]) => l <= S.level).map(([n]) => n);
 const tok = t => t.replace(/\{lay\}/g, 5 * S.level).replace(/\{level\}/g, S.level).replace(/\{cha\}/g, sgn(Math.max(1, M('cha'))))
-  .replace(/\{cd\}/g, S.level >= 11 ? 3 : 2);
+  .replace(/\{cd\}/g, S.level >= 11 ? 3 : 2).replace(/\{prof\}/g, prof());
 const num = (f, v, extra = '') => `<input class="n" type="number" inputmode="numeric" data-f="${f}" value="${v}" ${extra}>`;
 
 // ---------- Påminnelser ----------
@@ -62,6 +62,15 @@ function render() {
     const p = S.skills[n];
     return `<li class="${p ? 'p' : ''}"><span>${edit ? `<input type="checkbox" data-sk="${esc(n)}" ${p ? 'checked' : ''}> ` : (p ? '● ' : '○ ')}${esc(n)} <small>${a.toUpperCase()}</small></span><b>${sgn(M(a) + (p ? P : 0))}</b></li>`;
   }).join('');
+  const atkN = S.level >= 5 ? 2 : 1, rs = S.level >= 11 ? '+1d8 radiant' : '';
+  const dmg = (d, w) => `${d}${sgn(M(w.ability) + w.bonus).replace('+0', '')}`;
+  const wrows = D.weapons.map(w => `<li><b>${esc(w.name)}</b><span class="hit">${sgn(M(w.ability) + P + w.bonus)}<small>treff</small></span><span class="dmg">${dmg(w.dice, w)}<small>${esc(w.type)}${rs ? ' ' + rs : ''}</small></span>
+<small class="wn">Hender: ${dmg(w.twoHanded, w)} · Mastery: ${esc(w.mastery)}. ${esc(w.note)}</small></li>`).join('');
+  const smite = slots().map((_, i) => `nivå ${i + 1}: ${i + 2}d8`).join(' · ');
+  const atk = `<h2>Angrep</h2><div class="atkn"><b>${atkN}</b><span>angrep per Attack-handling${atkN === 1 ? ' <small>(2 fra level 5)</small>' : ' <small>(Extra Attack)</small>'}</span></div>
+<ul class="atk">${wrows}</ul>
+<p class="meta"><b>Divine Smite</b> (bonushandling, bruker spell slot): ${smite} radiant · +1d8 mot fiend/undead.<br>
+<b>Spells:</b> save DC ${8 + P + M('cha')} · spell attack ${sgn(P + M('cha'))}</p>`;
   const feats = D.features.filter(f => (f.minLevel || 1) <= S.level)
     .map(f => `<details><summary>${esc(tok(f.name))}</summary><p>${esc(tok(f.text))}</p></details>`).join('');
   const remHtml = (() => {
@@ -87,6 +96,7 @@ ${cell('Passive Perc.', pass)}
 </section>
 <p class="meta">Size ${esc(D.size)} · Språk: ${esc(D.languages.join(', '))} ${D.tools.length ? ' · Verktøy: ' + esc(D.tools.join(', ')) : ''}</p>
 <h2 id="todo">Level-up og ting å ta stilling til</h2>${remHtml}
+${atk}
 <h2>Ability scores</h2><section class="abs">${abil}</section>
 <h2>Skills</h2><ul class="skills">${skills}</ul>
 <h2>Utstyr</h2><ul class="plain">${D.equipment.map(e => `<li>${esc(e)}</li>`).join('')}</ul>

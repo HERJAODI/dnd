@@ -121,7 +121,7 @@
     },
     {
       "name": "Aasimar: Celestial Revelation (Heavenly Wings)",
-      "text": "Bonushandling, 1 min, 1 gang per long rest. Vinger: flyvehastighet lik speed (30 ft). Én gang per tur får du +2 ekstra skade (radiant) på et treff eller en spell.",
+      "text": "Bonushandling, 1 min, 1 gang per long rest. Vinger: flyvehastighet lik speed (30 ft). Én gang per tur får du +{prof} ekstra skade (radiant) på et treff eller en spell.",
       "minLevel": 3
     },
     {
@@ -208,5 +208,17 @@
   "background": "Noble",
   "tools": [],
   "baseLevel": 4,
-  "todos": []
+  "todos": [],
+  "weapons": [
+    {
+      "name": "Longsword",
+      "ability": "str",
+      "dice": "1d8",
+      "twoHanded": "1d10",
+      "type": "slashing",
+      "bonus": 0,
+      "mastery": "Sap",
+      "note": "Versatile: 1d10 med to hender (da kan du ikke bruke skjold)."
+    }
+  ]
 }
